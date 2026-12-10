@@ -1,13 +1,15 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Dockerfile                                         :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: adeestev <adeestev@student.42urduliz.com>  +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/08/12 10:40:43 by adeestev          #+#    #+#              #
-#    Updated: 2026/08/12 10:40:45 by adeestev         ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
+FROM debian:bookworm
 
+RUN apt-get update && \
+	apt-get install -y --no-install-recommends mariadb-server && \
+	rm -rf /var/lib/apt/lists/*
+
+COPY conf/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
+COPY tools/init_db.sh /usr/local/bin/init_db.sh
+
+RUN chmod +x /usr/local/bin/init_db.sh
+
+EXPOSE 3306
+
+ENTRYPOINT ["/usr/local/bin/init_db.sh"]
 
