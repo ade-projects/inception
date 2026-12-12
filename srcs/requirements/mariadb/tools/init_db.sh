@@ -26,6 +26,6 @@ FLUSH PRIVILEGES;
 SQL
 fi
 
-# Replace this shell with MariaDB as PID 1
+# Replace shell with MariaDB as PID 1
 echo "Starting MariaDB..."
 exec mariadb --user=mysql --console
