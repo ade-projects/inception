@@ -1,13 +1,22 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Dockerfile                                         :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: adeestev <adeestev@student.42urduliz.com>  +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/08/12 10:43:18 by adeestev          #+#    #+#              #
-#    Updated: 2026/08/12 10:43:20 by adeestev         ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
+FROM debian:bookworm
 
+RUN apt-get update && apt-get install -y --no-install-recommends\
+	nginx\
+	openssl
 
+RUN rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /etc/nginx/ssl
+
+RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048\
+	-keyout /etc/nginx/ssl/inception.key\
+	-out /etc/nginx/ssl/inception.crt\
+	-subj "/O=42/CN=adeestev.42.fr"
+
+RUN rm -f /etc/nginx/sites-enabled/default
+
+COPY conf/nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 443
+
+CMD ["nginx", "-g", "daeon off;" ]
