@@ -28,4 +28,4 @@ fi
 
 # Replace shell with MariaDB as PID 1
 echo "Starting MariaDB..."
-exec mariadb --user=mysql --console
+exec mariadbd --user=mysql --console

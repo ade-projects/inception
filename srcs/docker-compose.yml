@@ -36,7 +36,7 @@ services:
       - wordpress_data:/var/www/html
     networks:
       - inception
-    depends on:
+    depends_on:
       mariadb:
         condition: service_healthy
     restart: always
