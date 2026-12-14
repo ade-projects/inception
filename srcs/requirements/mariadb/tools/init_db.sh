@@ -15,13 +15,13 @@ if [ ! -d "/var/lib/mysql/mysql" ]; then
 	mariadb-install-db --user=mysql --datadir=/var/lib/mysql > /dev/null
 
 	echo "Configuring database and users..."
-	mariadb --user=mysql --bootstrap << SQL
+	mariadbd --user=mysql --bootstrap << SQL
 USE mysql;
 FLUSH PRIVILEGES;
 ALTER USE 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASS}';
-CREATE DATABASE IF NOT EXISTS \'${MYSQL_DATABASE}\';
+CREATE DATABASE IF NOT EXISTS \`${MYSQL_DATABASE}\`;
 CREATE USER IF NOT EXISTS '${MYSQL_USER}'@'%' IDENTIFIED BY '${DB_PASS}';
-GRANT ALL PRIVILEGES ON \'${MYSQL_DATABASE}\'.* TO '${MYSQL_USER}'@'%';
+GRANT ALL PRIVILEGES ON \`${MYSQL_DATABASE}\`.* TO '${MYSQL_USER}'@'%';
 FLUSH PRIVILEGES;
 SQL
 fi
