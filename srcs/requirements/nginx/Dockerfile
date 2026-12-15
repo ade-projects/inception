@@ -1,16 +1,14 @@
 FROM debian:bookworm
 
-RUN apt-get update && apt-get install -y --no-install-recommends\
-	nginx\
+RUN apt-get update && apt-get install -y --no-install-recommends \
+	nginx \
 	openssl
-
 RUN rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /etc/nginx/ssl
-
-RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048\
-	-keyout /etc/nginx/ssl/inception.key\
-	-out /etc/nginx/ssl/inception.crt\
+RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+	-keyout /etc/nginx/ssl/inception.key \
+	-out /etc/nginx/ssl/inception.crt \
 	-subj "/O=42/CN=adeestev.42.fr"
 
 RUN rm -f /etc/nginx/sites-enabled/default
