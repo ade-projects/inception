@@ -5,12 +5,7 @@ set -e
 DB_PASS=$(cat /run/secrets/db_password)
 source /run/secret/credentials
 
-# Wait for MariaDB ready to accept connections
-echo "Waiting for MariaDB..."
-until mariadb-admin ping -h"mariadb" -u"${MYSQL_USER}" -p"${DB_PASS}" --silent; do
-	sleep 2
-done
-echo "MariaDB is ready!"
+cd /var/www/html
 
 # Install and configure Wordpress only if no wp-config.php exists yet
 if [ ! -f "/var/www/html/wp-config.php" ]; then
@@ -44,7 +39,6 @@ fi
 
 # Check www-data owns website files and runtime dir exists
 chown -R www-data:www-data /var/www.html
-mkdir -p /run/php
 
 # Replace shell with PHP-FPM in foreground as PID 1
 echo "Starting PHP-FPM..."

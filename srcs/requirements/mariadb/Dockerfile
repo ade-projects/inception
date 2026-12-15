@@ -10,4 +10,3 @@ RUN chmod +x /usr/local/bin/init_db.sh
 EXPOSE 3306
 
 ENTRYPOINT ["/usr/local/bin/init_db.sh"]
-

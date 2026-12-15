@@ -9,19 +9,21 @@ DB_PASS=$(cat /run/secrets/db_password)
 mkdir -p /run/mysqld
 chown -R mysql:mysql /run/mysqld /var/lib/mysql
 
-# Initialize database only if persistent volume is empty
-if [ ! -d "/var/lib/mysql/mysql" ]; then
-	echo "Initializing MariaDB data directory..."
-	mariadb-install-db --user=mysql --datadir=/var/lib/mysql > /dev/null
-
+# Initialize database and users only if needed
+if [ ! -d "/var/lib/mysql/${MYSQL_DATABASE}" ]; then
+	if [ ! -d "/var/lib/mysql/mysql" ]; then
+		echo "Initializing MariaDB data directory..."
+		mariadb-install-db --user=mysql --datadir=/var/lib/mysql > /dev/null
+	fi
 	echo "Configuring database and users..."
 	mariadbd --user=mysql --bootstrap << SQL
+
 USE mysql;
 FLUSH PRIVILEGES;
 ALTER USE 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASS}';
-CREATE DATABASE IF NOT EXISTS \`${MYSQL_DATABASE}\`;
+CREATE DATABASE IF NOT EXISTS ${MYSQL_DATABASE};
 CREATE USER IF NOT EXISTS '${MYSQL_USER}'@'%' IDENTIFIED BY '${DB_PASS}';
-GRANT ALL PRIVILEGES ON \`${MYSQL_DATABASE}\`.* TO '${MYSQL_USER}'@'%';
+GRANT ALL PRIVILEGES ON ${MYSQL_DATABASE}.* TO '${MYSQL_USER}'@'%';
 FLUSH PRIVILEGES;
 SQL
 fi
