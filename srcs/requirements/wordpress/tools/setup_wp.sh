@@ -5,6 +5,13 @@ set -e
 DB_PASS=$(cat /run/secrets/db_password)
 source /run/secret/credentials
 
+# Wait for MariaDB ready to accept connections
+echo "Waiting for MariaDB..."
+until mariadb-admin ping -h"mariadb" -u"${MYSQL_USER}" -p"${DB_PASS}" --silent; do
+	sleep 2
+done
+echo "MariaDB is ready!"
+
 # Install and configure Wordpress only if no wp-config.php exists yet
 if [ ! -f "/var/www/html/wp-config.php" ]; then
 	echo "Downloading Worpress..."
