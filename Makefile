@@ -4,29 +4,38 @@ DATA_DIR     = /home/adeestev/data
 all: up
 
 up:
+	@echo "Creating data directories..."
 	@mkdir -p $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
-	docker compose -f $(COMPOSE_FILE) up -d --build
+	@echo "Building images and starting containers..."
+	@docker compose -f $(COMPOSE_FILE) up -d --build
 
 down:
-	docker compose -f $(COMPOSE_FILE) down
+	@echo "Stopping and removing containers and network..."
+	@docker compose -f $(COMPOSE_FILE) down
 
 start:
-	docker compose -f $(COMPOSE_FILE) start
+	@echo "Starting containers..."
+	@docker compose -f $(COMPOSE_FILE) start
 
 stop:
-	docker compose -f $(COMPOSE_FILE) stop
+	@echo "Stopping running containers..."
+	@docker compose -f $(COMPOSE_FILE) stop
 
 logs:
-	docker compose -f $(COMPOSE_FILE) logs -f
+	@echo "Streaming container logs..."
+	@docker compose -f $(COMPOSE_FILE) logs -f
 
 ps:
-	docker compose -f $(COMPOSE_FILE) ps
+	@echo "Checking container status..."
+	@docker compose -f $(COMPOSE_FILE) ps
 
 clean:
-	docker compose -f $(COMPOSE_FILE) down -v --rmi all
+	@echo "Removing containers, volumes and images..."
+	@docker compose -f $(COMPOSE_FILE) down -v --rmi all
 
 fclean: clean
-	docker system prune -af
+	@echo "Prunning unused Docker system resources..."
+	@docker system prune -af
 
 re: fclean all
 
