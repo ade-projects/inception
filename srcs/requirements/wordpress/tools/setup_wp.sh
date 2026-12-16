@@ -3,7 +3,7 @@ set -e
 
 # Read passwords and credentials from Docker secrets
 DB_PASS=$(cat /run/secrets/db_password)
-source /run/secret/credentials
+source /run/secrets/credentials
 
 cd /var/www/html
 
@@ -38,7 +38,7 @@ if [ ! -f "/var/www/html/wp-config.php" ]; then
 fi
 
 # Check www-data owns website files and runtime dir exists
-chown -R www-data:www-data /var/www.html
+chown -R www-data:www-data /var/www/html
 
 # Replace shell with PHP-FPM in foreground as PID 1
 echo "Starting PHP-FPM..."
