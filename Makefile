@@ -35,7 +35,8 @@ clean:
 
 fclean: clean
 	@echo "Prunning unused Docker system resources..."
-	@docker system prune -af
+	@docker system prune -af --volumes
+	@sudo rm -rf $(DATA_DIR)/mariadb $(DATA_DIR)/wordpress
 
 re: fclean all
 
